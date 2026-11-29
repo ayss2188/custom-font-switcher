@@ -36,16 +36,24 @@ jobs:
           elif [ -n "${{ inputs.tag }}" ]; then
             echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
           else
-            TAG=$(gh release list --repo "${{ github.repository }}" --limit 1 --json tagName --jq '.[0].tagName')
+            TAG=$(gh release list --repo "${{ github.repository }}" --limit 50 --json tagName --jq '[.[] | select((.tagName|startswith("engine-")|not) and (.tagName|startswith("fonts-")|not))][0].tagName')
             echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Skip plugin/font releases
+        if: startsWith(steps.tag.outputs.tag, 'engine-') || startsWith(steps.tag.outputs.tag, 'fonts-')
+        run: |
+          echo "插件/字体包 release 不是模块更新，跳过 Aliyun 模块镜像。"
+          echo "SKIP_MIRROR=1" >> "$GITHUB_ENV"
+
       - name: Download release assets
+        if: env.SKIP_MIRROR != '1'
         run: |
           mkdir -p dist
           gh release download "${{ steps.tag.outputs.tag }}" --repo "${{ github.repository }}" --pattern '*.zip' --dir dist --clobber
 
       - name: Install ossutil
+        if: env.SKIP_MIRROR != '1'
         run: |
           curl -fsSL -o ossutil.zip https://gosspublic.alicdn.com/ossutil/v2/2.4.1/ossutil-2.4.1-linux-amd64.zip
           unzip -q ossutil.zip -d ossutil
@@ -55,6 +63,7 @@ jobs:
           "$BIN" version
 
       - name: Prepare mirror files
+        if: env.SKIP_MIRROR != '1'
         run: |
           set -e
           TAG="${{ steps.tag.outputs.tag }}"
@@ -98,6 +107,7 @@ jobs:
           echo "NAME=$NAME" >> "$GITHUB_ENV"
 
       - name: Upload to Aliyun OSS
+        if: env.SKIP_MIRROR != '1'
         run: |
           set -e
           CFG="$RUNNER_TEMP/ossutilconfig"
