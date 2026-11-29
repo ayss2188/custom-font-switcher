@@ -15,9 +15,6 @@ name: Release
 #   3. 从**线上附件**回读指纹，写出 update.json 并提交（账本里记的指纹永远等于实物）
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
 
 permissions:
   contents: write
