@@ -20,6 +20,7 @@
 - 打开 LSPosed 时，如果只有 zygisk_lsposed 运行环境、没有管理器，会自动安装模块自带的 manager.apk 再打开。
 - 优化 LSPosed 打开流程：先安装 zygisk_lsposed 自带的 manager.apk，再按标准包名直接启动，避免管理器被 pm 隐藏时误报。
 - 修复当前 shell 落在 XSpace/分身用户 999、LSPosed 管理器只装在主用户 0 时，“打开 LSPosed”报 Activity 不存在；安装、启用和 am start 现在都显式 --user 0。
+- 打开 LSPosed 增加官方 secret code 广播兜底（android_secret_code://5776733），绕过部分 ROM 对显式 Activity 启动的限制。
 
 ## v1.6.0
 
