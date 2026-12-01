@@ -1,8 +1,8 @@
 {
   "version": "v1.6.1",
-  "versionCode": 160105,
+  "versionCode": 160108,
   "zipUrl": "https://github.com/ayss2188/custom-font-switcher/releases/download/v1.6.1/custom-font-switcher-v1.6.1.zip",
   "aliyunZipUrl": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/module/custom-font-switcher-v1.6.1.zip",
   "changelog": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/CHANGELOG.md",
-  "sha256": "a680ceb0e5596a90938d67b6b56747fec52820d9f10f9f4c7a329978b6126367"
+  "sha256": "269894ad7722f9e1eb68d6b16c32137d713c61794e30d40ad6f4d3a33717f733"
 }
