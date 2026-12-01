@@ -1,3 +1,18 @@
+## v1.6.1
+
+### 修复
+
+- 修复部分机型明明安装了 LSPosed，界面却显示“LSPosed 未安装”的问题。
+  - 不再只检查 `org.lsposed.manager`。
+  - 同时检查 `com.android.lsposed.manager`、`/data/adb/lspd`、LSPosed 模块目录和已安装包列表。
+- Hook 本地安装新增系统文件选择器“本地选择 ZIP”。
+  - 只接受 ZIP。
+  - 选不到 ZIP 时仍可使用模块文件浏览器。
+- Hook 文件浏览器默认打开 `/sdcard/Download`，不再从上一次字体目录开始。
+- Hook 安装弹窗文案改为“最新版本”，不再显示容易误解的“模块内置”。
+- 卸载 Hook 时继续自动关闭 Google 兼容。
+- 保留 v1.6.0 的 Google Play 商店兼容和 Hook 注入层改动。
+
 ## v1.6.0
 
 ### 本版最重要的两个突破
