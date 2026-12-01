@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "versionCode": 1,
+  "size": 21546,
+  "sha256": "96e22540590d4a715352d9803430043c0eb49ac24e624424a0a0680dcc71303c",
+  "githubUrl": "https://github.com/ayss2188/custom-font-switcher/releases/download/hook-v1.0/fontbridge-hook-v1.0.zip",
+  "aliyunUrl": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/hook/fontbridge-hook-v1.0.zip",
+  "metaUrl": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/hook/hook.json",
+  "metaUrlGithub": "https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/hook.json",
+  "changelog": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/hook/HOOK-CHANGELOG.md",
+  "changelogGithub": "https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/HOOK-CHANGELOG.md"
+}
