@@ -5,6 +5,7 @@
 - 修复部分机型明明安装了 LSPosed，界面却显示“LSPosed 未安装”的问题。
   - 不再只检查 `org.lsposed.manager`。
   - 同时检查 `com.android.lsposed.manager`、`/data/adb/lspd`、LSPosed 模块目录和已安装包列表。
+- 官方适配不再显示认同 / 闪退 / 不生效 / 路径错计数，只保留“建议”入口。
 - Hook 本地安装新增系统文件选择器“本地选择 ZIP”。
   - 只接受 ZIP。
   - 选不到 ZIP 时仍可使用模块文件浏览器。
