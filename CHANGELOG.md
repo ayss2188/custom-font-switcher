@@ -17,6 +17,9 @@
 - 官方 / 社区适配只显示本机已安装的应用；本机没有安装的包不再占用适配列表。
 - 修复检测到 LSPosed 但“打开 LSPosed”报没有管理器的问题：自动识别不同 manager 包名，并增加 LAUNCHER 兜底。
 - 打开 LSPosed 增加直接启动兜底：即使管理器被 pm 隐藏，也会尝试标准包名、MAIN/LAUNCHER 和 monkey 启动。
+- 打开 LSPosed 时，如果只有 zygisk_lsposed 运行环境、没有管理器，会自动安装模块自带的 manager.apk 再打开。
+- 优化 LSPosed 打开流程：先安装 zygisk_lsposed 自带的 manager.apk，再按标准包名直接启动，避免管理器被 pm 隐藏时误报。
+- 修复当前 shell 落在 XSpace/分身用户 999、LSPosed 管理器只装在主用户 0 时，“打开 LSPosed”报 Activity 不存在；安装、启用和 am start 现在都显式 --user 0。
 
 ## v1.6.0
 
