@@ -1,10 +1,10 @@
 {
-  "version": "1.2",
-  "code": 12000,
+  "version": "1.3",
+  "code": 13000,
   "arch": "arm64",
-  "file": "fontlab-engine-arm64-v1.2.zip",
-  "url": "https://github.com/ayss2188/custom-font-switcher/releases/download/engine-v1.2/fontlab-engine-arm64-v1.2.zip",
-  "sha256": "1954401b1c1ee194253a20064d0219661efe41a7897f455caf223522ee233cc9",
-  "size": 24835388,
+  "file": "fontlab-engine-arm64-v1.3.zip",
+  "url": "https://github.com/ayss2188/custom-font-switcher/releases/download/engine-v1.3/fontlab-engine-arm64-v1.3.zip",
+  "sha256": "dfd3512795f92c6e84236d997603714cab81da159dd9d7d3ddc38d59843fe1c4",
+  "size": 24891289,
   "changelog": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/ENGINE-CHANGELOG.md"
 }
