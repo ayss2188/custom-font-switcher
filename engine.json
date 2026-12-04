@@ -3,7 +3,7 @@
   "code": 13001,
   "arch": "arm64",
   "file": "fontlab-engine-arm64-v1.3.1.zip",
-  "url": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/fontlab-engine-arm64-v1.3.1.zip",
+  "url": "https://github.com/ayss2188/custom-font-switcher/releases/download/engine-v1.3.1/fontlab-engine-arm64-v1.3.1.zip",
   "sha256": "ef3be07570eff5d7715aa1e9ef97817603a403883732ec5021e81b7d5b8fb260",
   "size": 24839698,
   "changelog": "https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/ENGINE-CHANGELOG.md"
