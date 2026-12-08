@@ -33,6 +33,7 @@ Magisk · KernelSU · SukiSU · APatch 通用
 <a href="#toolbox"><img src="https://img.shields.io/badge/🧰_字体工具箱-0f172a?style=for-the-badge" alt="字体工具箱"></a>
 <a href="#compatibility"><img src="https://img.shields.io/badge/📱_兼容性-0f172a?style=for-the-badge" alt="兼容性"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_常见问题-0f172a?style=for-the-badge" alt="常见问题"></a>
+<a href="#donate"><img src="https://img.shields.io/badge/❤️_支持-0f172a?style=for-the-badge" alt="支持"></a>
 
 </div>
 
@@ -51,39 +52,43 @@ Magisk · KernelSU · SukiSU · APatch 通用
 
 <table>
 <tr>
-<td width="25%" align="center" valign="top">
-<a href="#mount"><h3>🛡️ 自带挂载</h3></a>
-<sub>Magisk / KernelSU / APatch 通用<br>KSU 系不需要元模块</sub>
+<td width="50%" align="left" valign="top">
+<a href="#mount"><b>🛡️ 自带挂载</b></a><br>
+<sub>Magisk / KernelSU / APatch 通用，KSU 系不需要元模块</sub>
 </td>
-<td width="25%" align="center" valign="top">
-<a href="#slots"><h3>🎯 真实槽位</h3></a>
-<sub>按本机实际字体文件替换<br>不套固定清单，不漏槽</sub>
-</td>
-<td width="25%" align="center" valign="top">
-<a href="#atomic"><h3>⚛️ 原子切换</h3></a>
-<sub>先生成、再校验、最后提交<br>失败保留原字体</sub>
-</td>
-<td width="25%" align="center" valign="top">
-<a href="#boot"><h3>🪂 开机保护</h3></a>
-<sub>检测到开机未完成<br>自动撤回字体并恢复</sub>
+<td width="50%" align="left" valign="top">
+<a href="#slots"><b>🎯 真实槽位</b></a><br>
+<sub>按本机实际字体文件替换，不套固定清单，不漏槽</sub>
 </td>
 </tr>
 <tr>
-<td align="center" valign="top">
-<a href="#google"><h3>🌐 Google 兼容</h3></a>
+<td align="left" valign="top">
+<a href="#atomic"><b>⚛️ 原子切换</b></a><br>
+<sub>先生成、再校验、最后提交，失败保留原字体</sub>
+</td>
+<td align="left" valign="top">
+<a href="#boot"><b>🪂 开机保护</b></a><br>
+<sub>检测到开机未完成，自动撤回字体并恢复</sub>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<a href="#google"><b>🌐 Google 兼容</b></a><br>
 <sub>找回 Play 商店 / Chrome / Gmail 字体</sub>
 </td>
-<td align="center" valign="top">
-<a href="#hook"><h3>🪝 FontBridge Hook</h3></a>
+<td align="left" valign="top">
+<a href="#hook"><b>🪝 FontBridge Hook</b></a><br>
 <sub>在目标应用内接管字体读取</sub>
 </td>
-<td align="center" valign="top">
-<a href="#adapt"><h3>🧩 应用适配</h3></a>
-<sub>官方 / 社区 / 本地<br>可投票、纠错、上传</sub>
+</tr>
+<tr>
+<td align="left" valign="top">
+<a href="#adapt"><b>🧩 应用适配</b></a><br>
+<sub>官方 / 社区 / 本地，可投票、纠错、上传</sub>
 </td>
-<td align="center" valign="top">
-<a href="#update"><h3>🔄 在线更新</h3></a>
-<sub>GitHub + 阿里云 OSS<br>同一包、同一 SHA256</sub>
+<td align="left" valign="top">
+<a href="#update"><b>🔄 在线更新</b></a><br>
+<sub>GitHub + 阿里云 OSS，同一包、同一 SHA256</sub>
 </td>
 </tr>
 </table>
@@ -672,6 +677,50 @@ python tools/optimize_font.py --face 0 字体.ttc
 不要反复刷模块，先重启。
 
 </details>
+
+<a id="donate"></a>
+
+## ❤️ 为爱发电
+
+这个项目是一个人维护的，服务器、OSS 存储、流量、Cloudflare Worker / D1 / R2、域名和测试设备都要成本。  
+功能一直免费，没有广告，不卖数据，也不会把基础功能放进付费墙。
+
+如果这个模块帮到了你，可以请我喝杯奶茶；赞赏完全自愿，不影响任何功能，也不影响更新。
+
+<p align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/support-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/support-light.png">
+  <img src="docs/assets/support-light.png" alt="微信赞赏码" width="300">
+</picture>
+
+<br>
+<sub>微信扫码赞赏 · 感谢每一位支持者</sub>
+
+</p>
+
+### 💝 捐赠名单
+
+金额和人数徽章直接读取线上 `donors.json`，管理端新增记录后会同步到这里。  
+完整名单由 GitHub Action 每 30 分钟同步一次：
+
+<p align="center">
+
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.count&label=%E6%8D%90%E8%B5%A0%E4%BA%BA%E6%95%B0&color=ec4899&style=for-the-badge&logo=heart&logoColor=white&cacheSeconds=300" alt="捐赠人数">
+</a>
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.total&label=%E7%B4%AF%E8%AE%A1&prefix=%C2%A5&color=f59e0b&style=for-the-badge&logo=buymeacoffee&logoColor=white&cacheSeconds=300" alt="累计赞赏">
+</a>
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/%E6%9F%A5%E7%9C%8B%E5%AE%8C%E6%95%B4%E5%90%8D%E5%8D%95-DONORS.md-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="捐赠名单">
+</a>
+
+</p>
+
+> 名单只显示公开记录；金额、留言和日期以管理端为准。  
+> 不想公开的话可以联系我移除。
 
 ## ⬇️ 下载
 
