@@ -33,6 +33,7 @@ Self mount · Real font slots · Atomic switching · Google compatibility · Fon
 <a href="#compatibility"><img src="https://img.shields.io/badge/📱_Compatibility-0f172a?style=for-the-badge" alt="Compatibility"></a>
 <a href="#toolbox"><img src="https://img.shields.io/badge/🧰_Font_Toolbox-0f172a?style=for-the-badge" alt="Font Toolbox"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_FAQ-0f172a?style=for-the-badge" alt="FAQ"></a>
+<a href="#donate"><img src="https://img.shields.io/badge/❤️_Support-0f172a?style=for-the-badge" alt="Support"></a>
 
 </div>
 
@@ -51,39 +52,43 @@ Self mount · Real font slots · Atomic switching · Google compatibility · Fon
 
 <table>
 <tr>
-<td width="25%" align="center" valign="top">
-<a href="#mount"><h3>🛡️ Self Mount</h3></a>
-<sub>Magisk / KernelSU / APatch<br>No meta-module required</sub>
+<td width="50%" align="left" valign="top">
+<a href="#mount"><b>🛡️ Self Mount</b></a><br>
+<sub>Magisk / KernelSU / APatch, no meta-module required</sub>
 </td>
-<td width="25%" align="center" valign="top">
-<a href="#slots"><h3>🎯 Real Slots</h3></a>
-<sub>Only replace files that<br>actually exist on this device</sub>
-</td>
-<td width="25%" align="center" valign="top">
-<a href="#atomic"><h3>⚛️ Atomic Switch</h3></a>
-<sub>Generate → verify → commit<br>Keep the old font on failure</sub>
-</td>
-<td width="25%" align="center" valign="top">
-<a href="#boot"><h3>🪂 Boot Guard</h3></a>
-<sub>Detect an unfinished boot<br>and roll back automatically</sub>
+<td width="50%" align="left" valign="top">
+<a href="#slots"><b>🎯 Real Slots</b></a><br>
+<sub>Only replace files that actually exist on this device</sub>
 </td>
 </tr>
 <tr>
-<td align="center" valign="top">
-<a href="#google"><h3>🌐 Google Support</h3></a>
+<td align="left" valign="top">
+<a href="#atomic"><b>⚛️ Atomic Switch</b></a><br>
+<sub>Generate → verify → commit, keep the old font on failure</sub>
+</td>
+<td align="left" valign="top">
+<a href="#boot"><b>🪂 Boot Guard</b></a><br>
+<sub>Detect an unfinished boot and roll back automatically</sub>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<a href="#google"><b>🌐 Google Support</b></a><br>
 <sub>Make Play Store / Chrome / Gmail follow</sub>
 </td>
-<td align="center" valign="top">
-<a href="#hook"><h3>🪝 FontBridge Hook</h3></a>
+<td align="left" valign="top">
+<a href="#hook"><b>🪝 FontBridge Hook</b></a><br>
 <sub>Take over in-app font loading</sub>
 </td>
-<td align="center" valign="top">
-<a href="#adapt"><h3>🧩 App Profiles</h3></a>
-<sub>Official / Community / Local<br>Vote, correct, upload</sub>
+</tr>
+<tr>
+<td align="left" valign="top">
+<a href="#adapt"><b>🧩 App Profiles</b></a><br>
+<sub>Official / Community / Local, vote and correct</sub>
 </td>
-<td align="center" valign="top">
-<a href="#update"><h3>🔄 OTA Updates</h3></a>
-<sub>GitHub + Aliyun OSS<br>Same ZIP, same SHA256</sub>
+<td align="left" valign="top">
+<a href="#update"><b>🔄 OTA Updates</b></a><br>
+<sub>GitHub + Aliyun OSS, same ZIP and SHA256</sub>
 </td>
 </tr>
 </table>
@@ -554,6 +559,49 @@ The stock font returning is normal.
 Do not reflash the module repeatedly. Reboot first.
 
 </details>
+
+<a id="donate"></a>
+
+## ❤️ Support the Project
+
+This is a one-person project. Servers, OSS storage, traffic, Cloudflare Worker / D1 / R2, domains and test devices all cost money.  
+The module stays free, with no ads, no data selling and no basic-feature paywall.
+
+If it helps you, you can buy me a cup of tea. Donations are voluntary and do not affect features or updates.
+
+<p align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/support-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/support-light.png">
+  <img src="docs/assets/support-light.png" alt="WeChat support QR" width="300">
+</picture>
+
+<br>
+<sub>WeChat support QR · thank you</sub>
+
+</p>
+
+### 💝 Donor List
+
+The amount/count badges read the live `donors.json` published by the admin backend.  
+The full list is synced by GitHub Actions every 15 minutes:
+
+<p align="center">
+
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.count&label=Donors&color=ec4899&style=for-the-badge&logo=heart&logoColor=white&cacheSeconds=300" alt="Donors">
+</a>
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.total&label=Total&prefix=%C2%A5&color=f59e0b&style=for-the-badge&logo=buymeacoffee&logoColor=white&cacheSeconds=300" alt="Total">
+</a>
+<a href="DONORS.md">
+<img src="https://img.shields.io/badge/Full_List-DONORS.md-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Donor list">
+</a>
+
+</p>
+
+> Only public records are shown. Amounts and messages are controlled by the admin backend.
 
 ## ⬇️ Download
 
