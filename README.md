@@ -703,7 +703,7 @@ python tools/optimize_font.py --face 0 字体.ttc
 ### 💝 捐赠名单
 
 金额和人数徽章直接读取线上 `donors.json`，管理端新增记录后会同步到这里。  
-完整名单由 GitHub Action 每 30 分钟同步一次：
+完整名单由 GitHub Action 每 5 分钟同步一次：
 
 <p align="center">
 
