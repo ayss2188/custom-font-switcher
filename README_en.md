@@ -585,7 +585,7 @@ If it helps you, you can buy me a cup of tea. Donations are voluntary and do not
 ### 💝 Donor List
 
 The amount/count badges read the live `donors.json` published by the admin backend.  
-The full list is synced by GitHub Actions every 15 minutes:
+The full list is synced by GitHub Actions every 5 minutes:
 
 <p align="center">
 
