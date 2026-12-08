@@ -7,6 +7,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "DONORS.md"
+OUT_EN = ROOT / "DONORS_en.md"
 URLS = [
     "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/donors.json",
     "https://fontadapt-api.2188366745q.workers.dev/v1/donors",
@@ -98,6 +99,56 @@ def main() -> None:
 </p>
 """
     OUT.write_text(md, encoding="utf-8", newline="\n")
+
+    en_rows = []
+    for x in rows:
+        amount = float(x.get("amount") or 0)
+        en_rows.append(
+            "| %s | %s | ¥%.2f | %s |"
+            % (
+                esc(x.get("date") or "—"),
+                esc(x.get("name") or "Anonymous"),
+                amount,
+                esc(x.get("note") or "—"),
+            )
+        )
+    if not en_rows:
+        en_rows = ["| — | No public donations yet | — | — |"]
+
+    md_en = f"""# ❤️ Donor List
+
+> Thank you for supporting this project.  
+> Public records are synced from the admin backend.
+
+<p align="center">
+<a href="README_en.md"><img src="https://img.shields.io/badge/Back-README-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Back to README"></a>
+<a href="https://github.com/ayss2188/custom-font-switcher/stargazers"><img src="https://img.shields.io/badge/Star-Support-f59e0b?style=for-the-badge&logo=github&logoColor=white" alt="Star"></a>
+</p>
+
+## Summary
+
+| Item | Value |
+|---|---:|
+| Public donors | **{count}** |
+| Total | **¥{total:.2f}** |
+| Last sync | {esc(updated)} |
+
+> README badges read `donors.json` directly.  
+> This page is synced by [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) every 5 minutes.
+
+## Donors
+
+| Date | Name | Amount | Note |
+|---|---|---:|---|
+{chr(10).join(en_rows)}
+
+---
+
+<p align="center">
+<sub>Prefer to stay anonymous? Ask the author to remove your entry.</sub>
+</p>
+"""
+    OUT_EN.write_text(md_en, encoding="utf-8", newline="\n")
     print("donors:", count, total)
 
 
