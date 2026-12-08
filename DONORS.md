@@ -17,7 +17,7 @@
 | 最近同步 | 2026-12-05 |
 
 > 人数和金额的 README 徽章会在 GitHub 页面加载时实时读取 `donors.json`；  
-> 本页由 [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) 每 15 分钟自动同步。
+> 本页由 [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) 每 5 分钟自动同步。
 
 ## 名单
 
