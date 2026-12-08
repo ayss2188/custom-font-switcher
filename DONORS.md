@@ -1,0 +1,33 @@
+# ❤️ 捐赠名单
+
+> 感谢每一位支持本项目的用户。  
+> 数据由管理端公开记录同步，金额与留言以管理端为准。
+
+<p align="center">
+<a href="README.md"><img src="https://img.shields.io/badge/返回-README-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="返回 README"></a>
+<a href="https://github.com/ayss2188/custom-font-switcher/stargazers"><img src="https://img.shields.io/badge/Star-支持项目-f59e0b?style=for-the-badge&logo=github&logoColor=white" alt="Star"></a>
+</p>
+
+## 汇总
+
+| 项目 | 数值 |
+|---|---:|
+| 公开捐赠人数 | **2** |
+| 累计金额 | **¥18.88** |
+| 最近同步 | 2026-12-05 |
+
+> 人数和金额的 README 徽章会在 GitHub 页面加载时实时读取 `donors.json`；  
+> 本页由 [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) 每 15 分钟自动同步。
+
+## 名单
+
+| 日期 | 昵称 | 金额 | 留言 |
+|---|---|---:|---|
+| 2026-11-25 | Avaricious_Ey | ¥10.00 | — |
+| 2026-10-20 | 相思愁 | ¥8.88 | — |
+
+---
+
+<p align="center">
+<sub>只想安静地支持，不想公开名字？联系作者移除即可。</sub>
+</p>
