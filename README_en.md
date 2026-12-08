@@ -3,7 +3,7 @@
 <div align="center">
 
 <a href="https://github.com/ayss2188/custom-font-switcher/releases/latest">
-  <img src="docs/assets/01-cover.png" alt="Custom Font Switcher" width="100%">
+  <img src="docs/assets/en/01-cover.png" alt="Custom Font Switcher" width="100%">
 </a>
 
 # Custom Font Switcher
@@ -34,6 +34,7 @@ Self mount · Real font slots · Atomic switching · Google compatibility · Fon
 <a href="#toolbox"><img src="https://img.shields.io/badge/🧰_Font_Toolbox-0f172a?style=for-the-badge" alt="Font Toolbox"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_FAQ-0f172a?style=for-the-badge" alt="FAQ"></a>
 <a href="#donate"><img src="https://img.shields.io/badge/❤️_Support-0f172a?style=for-the-badge" alt="Support"></a>
+<a href="#download"><img src="https://img.shields.io/badge/⬇️_Download-0f172a?style=for-the-badge" alt="Download"></a>
 
 </div>
 
@@ -257,7 +258,7 @@ It excludes symlinks, system directories and risky slots.
 By default it **keeps** Japanese/Korean, emoji, symbols, serif, mono, clock, display and italic slots. Change this in **Replacement scope (advanced)**.
 
 <p align="center">
-<img src="docs/assets/04-slot-discovery.png" alt="Slot discovery" width="88%">
+<img src="docs/assets/en/04-slot-discovery.png" alt="Slot discovery" width="88%">
 </p>
 
 ### 3. Atomic switching <a id="atomic"></a>
@@ -282,7 +283,7 @@ system_file SELinux context
 ```
 
 <p align="center">
-<img src="docs/assets/05-atomic-switch.png" alt="Atomic switching" width="88%">
+<img src="docs/assets/en/05-atomic-switch.png" alt="Atomic switching" width="88%">
 </p>
 
 ### 4. Verified, not just displayed <a id="actual"></a>
@@ -309,7 +310,7 @@ No sentinel, no overhead.
 In extreme cases one more reboot may be required.
 
 <p align="center">
-<img src="docs/assets/11-boot-protection.png" alt="Boot guard" width="88%">
+<img src="docs/assets/en/11-boot-protection.png" alt="Boot guard" width="88%">
 </p>
 
 ### 6. Google font compatibility <a id="google"></a>
@@ -330,7 +331,7 @@ Google support disables the GMS `FontsProvider` component, then stops GMS, Play 
 Without the Hook it does not pretend to work. If Hook / LSPosed state is incomplete, compatibility is disabled automatically.
 
 <p align="center">
-<img src="docs/assets/02-google-layers.png" alt="Google compatibility" width="88%">
+<img src="docs/assets/en/02-google-layers.png" alt="Google compatibility" width="88%">
 </p>
 
 ### 7. FontBridge Hook <a id="hook"></a>
@@ -351,7 +352,7 @@ WebView CSS
 It is installed as a separate ZIP from the module UI. The card shows current version, latest version and LSPosed state. When already up to date, it opens the local ZIP picker instead of downloading again.
 
 <p align="center">
-<img src="docs/assets/06-hook-injection.png" alt="FontBridge Hook" width="88%">
+<img src="docs/assets/en/06-hook-injection.png" alt="FontBridge Hook" width="88%">
 </p>
 
 LSPosed scope:
@@ -375,7 +376,7 @@ Official / Community / Local / Unadapted
 - **Upload**: success moves to community; failure stays local.
 
 <p align="center">
-<img src="docs/assets/07-app-adaptation.png" alt="App profiles" width="88%">
+<img src="docs/assets/en/07-app-adaptation.png" alt="App profiles" width="88%">
 </p>
 
 ### 9. Updates <a id="update"></a>
@@ -589,19 +590,21 @@ The full list is synced by GitHub Actions every 5 minutes:
 
 <p align="center">
 
-<a href="DONORS.md">
+<a href="DONORS_en.md">
 <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.count&label=Donors&color=ec4899&style=for-the-badge&logo=heart&logoColor=white&cacheSeconds=300" alt="Donors">
 </a>
-<a href="DONORS.md">
+<a href="DONORS_en.md">
 <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffontadapt-prod.oss-cn-hangzhou.aliyuncs.com%2Ffontadapt%2Fdonors.json&query=%24.total&label=Total&prefix=%C2%A5&color=f59e0b&style=for-the-badge&logo=buymeacoffee&logoColor=white&cacheSeconds=300" alt="Total">
 </a>
-<a href="DONORS.md">
+<a href="DONORS_en.md">
 <img src="https://img.shields.io/badge/Full_List-DONORS.md-7c3aed?style=for-the-badge&logo=github&logoColor=white" alt="Donor list">
 </a>
 
 </p>
 
 > Only public records are shown. Amounts and messages are controlled by the admin backend.
+
+<a id="download"></a>
 
 ## ⬇️ Download
 
