@@ -1,304 +1,741 @@
+<a id="top"></a>
+
 <div align="center">
+
+<a href="https://github.com/ayss2188/custom-font-switcher/releases/latest">
+  <img src="docs/assets/01-cover.png" alt="自定义字体切换模块" width="100%">
+</a>
 
 # 自定义字体切换模块
 
-**导入自己的字体，一键切换全局系统字体**
+**导入自己的字体，一键切换全局系统字体。**
 
-适用于 **Magisk · KernelSU · APatch**（含 SukiSU 等 KernelSU 分支）
+Magisk · KernelSU · SukiSU · APatch 通用  
+自带挂载 · 真实槽位替换 · 原子切换 · Google 兼容 · FontBridge Hook
 
-[下载最新版](https://github.com/ayss2188/custom-font-switcher/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/ayss2188/custom-font-switcher/issues)
+<a href="README.md"><img src="https://img.shields.io/badge/简体中文-当前-7c3aed?style=flat-square" alt="简体中文"></a>
+<a href="README_en.md"><img src="https://img.shields.io/badge/English-Read-111827?style=flat-square&logo=googletranslate&logoColor=white" alt="English"></a>
+
+<br><br>
+
+<a href="https://github.com/ayss2188/custom-font-switcher/releases/latest"><img src="https://img.shields.io/github/v/release/ayss2188/custom-font-switcher?style=flat-square&label=Release&color=7c3aed&logo=github&logoColor=white" alt="Release"></a>
+<a href="https://github.com/ayss2188/custom-font-switcher/stargazers"><img src="https://img.shields.io/github/stars/ayss2188/custom-font-switcher?style=flat-square&label=Stars&color=0ea5e9&logo=github&logoColor=white" alt="Stars"></a>
+<a href="https://github.com/ayss2188/custom-font-switcher/releases"><img src="https://img.shields.io/github/downloads/ayss2188/custom-font-switcher/total?style=flat-square&label=Downloads&color=22c55e&logo=github&logoColor=white" alt="Downloads"></a>
+<img src="https://img.shields.io/badge/Magisk%20%7C%20KernelSU%20%7C%20APatch-✓-22c55e?style=flat-square&logo=android&logoColor=white" alt="Platform">
+<img src="https://img.shields.io/badge/WebUI-KsuWebUI%20%2F%20WebUI%20X-7c3aed?style=flat-square" alt="WebUI">
+<img src="https://img.shields.io/badge/FontBridge%20Hook-可选-0ea5e9?style=flat-square" alt="Hook">
+
+<br><br>
+
+<a href="#features"><img src="https://img.shields.io/badge/✨_功能特性-0f172a?style=for-the-badge" alt="功能特性"></a>
+<a href="#quickstart"><img src="https://img.shields.io/badge/🚀_快速开始-0f172a?style=for-the-badge" alt="快速开始"></a>
+<a href="#core"><img src="https://img.shields.io/badge/🧩_核心机制-0f172a?style=for-the-badge" alt="核心机制"></a>
+<a href="#toolbox"><img src="https://img.shields.io/badge/🧰_字体工具箱-0f172a?style=for-the-badge" alt="字体工具箱"></a>
+<a href="#compatibility"><img src="https://img.shields.io/badge/📱_兼容性-0f172a?style=for-the-badge" alt="兼容性"></a>
+<a href="#faq"><img src="https://img.shields.io/badge/❓_常见问题-0f172a?style=for-the-badge" alt="常见问题"></a>
 
 </div>
 
 ---
 
-## 一、详细介绍
-
-### 1. 核心理念：你的字体，你做主
-
-本模块**不内置任何字体**，刷入后默认「无字体」，不改动系统任何东西。你可以在 WebUI 里导入自己喜欢的 TTF / OTF 字体（可多选），点一下卡片就能切换，重启生效；选「无字体」即恢复系统默认。
-
-五个设计选择：
-
-1. **不内置任何字体**：刷机包只有几十 KB，没有版权风险，字体完全由你决定；
-2. **自带挂载**：Magisk / KernelSU / SukiSU / APatch 通用，KernelSU 系不需要元模块；
-3. **按本机真实槽位替换**：不拿固定清单硬铺，不同 ROM、不同版本都只动真实存在的文件；
-4. **切换是原子的**：先生成、再校验、最后提交，中途失败保留原来的字体；
-5. **全程可逆**：只读挂载、不改系统分区、不改字体配置 XML，禁用模块即恢复，卸载连字体库一起清掉。
-
-此外：
-
-- **字体库**：所有导入的字体集中存放在 `/data/adb/custom_font_lib`，更新模块不会丢失；
-- **可变字体友好**：导入可变字体（Variable Font）时，系统调节字重会在 wght 轴上平滑过渡；静态字体则各字重外观相同；
-- **覆盖范围识别**：导入时自动读取字体的字符覆盖范围，判断是「中英文」「仅英文 / 数字」还是「仅中文」，并据此决定替换哪些字体槽，避免英文字体把中文换成方块；
-- **一键体检**：在 WebUI 里点「查看诊断报告」，或点模块卡片上的「操作」按钮，即可生成一份**结论优先**的完整报告（含实际生效的字体目录、字体配置原文、每个字体的 sha256、挂载实测与开机日志）；生成过程可以看到进度、预计剩余时间，随时中止、随时关窗口，**生成完会自动保存**（不用再点保存），反馈问题时发这一份文件就够了。
-
-### 2. 核心机制
-
-#### 2.1 自带挂载：bind mount，而不是「替换系统文件」
-
-传统字体模块要么把字体写进 `/system` 之类的分区（动只读分区，风险高、不可逆），要么依赖 Hybrid Mount 这类元模块帮忙挂载。本模块走的是 bind mount：
-
-- **原理**：把字体库里的字体文件绑定挂载到每个真实存在的字体槽路径上。系统读取 `/system/fonts/xxx.ttf` 时读到的是字体库里的文件，物理分区一个字节都没改；
-- **只读**：挂载后立即 `remount,bind,ro`，运行期不可写；
-- **零重复占用**：所有槽位都指向字体库里同一个文件，替换一百个槽位也只占一份字体的空间；
-- **重启即还原**：挂载只存在于内存，重启自动消失，不存在残留。
-
-挂载时机：
-
-- **Magisk**：post-fs-data 阶段挂载（Magisk 没有 post-mount 阶段）；
-- **KernelSU / SukiSU / APatch**：post-mount 阶段挂载，排在元模块和其他模块之后，避免被别人的目录级挂载盖住；
-- 模块自带 `skip_mount` 标记，管理器不会再多挂一次；
-- 覆盖 `my_product`、`mi_ext` 等厂商分区里的字体槽，这些分区很多元模块并不支持。
-
-个别环境自带挂载不工作时，可在设置里切回「交给管理器挂载」（传统方式）。
-
-#### 2.2 槽位发现：为什么不用固定清单
-
-不同系统的字体槽数量差异很大：HyperOS 有几十个，ColorOS 上百个，OriginOS / Flyme / 原生各不相同，同一系统升级后还会变。固定清单要么漏槽（部分界面没变、字体混搭），要么乱铺。本模块的做法是「实时勘探 + 白名单过滤」：
-
-1. 候选槽位来自三方面：系统字体配置 XML 中的主文字族、各系统验证过的已知文件名（内置 HyperOS / ColorOS / OriginOS / Flyme / AOSP 五套）、厂商命名规则扫描；
-2. 只替换手机上真实存在的字体文件，不凭空创建不存在的路径；
-3. 扫描 20 多个已知字体目录，并自动发现未知厂商分区（`/xxx/fonts`），不依赖机型白名单，排除符号链接与系统目录避免重复；
-4. **默认不碰**日韩及其他文字、符号 / Emoji、衬线 / 等宽 / 时钟 / 展示 / 斜体等高风险槽位，避免锁屏时钟、终端、表情变成方块（可在设置里关闭「保留」开关）。
-5. **同族多字重自动配对**：系统显示"加粗"时是去同一族里找 weight=700 那份文件，所以只导入一份 Regular 的话，加粗看不出变化。把同族的几份一起导入（如 `思源黑体-Regular` + `-Bold` + `-Light`），本模块会按字体自带的族名自动认成一组，各字重各就各位 —— 和主题包（MTZ）的做法一样。**只导入一份时行为完全不变。**
-
-支持的系统：
-
-- 小米系：澎湃OS / HyperOS / MIUI（小米 / 红米 / POCO）
-- OPPO 系：ColorOS（OPPO / 一加 / realme）
-- vivo 系：OriginOS（vivo / iQOO）
-- 魅族：Flyme
-- 三星 One UI、荣耀 MagicOS、华为 EMUI / 鸿蒙（AOSP 兼容版）、Nothing OS（通用适配）
-- 原生 / 类原生 / Pixel / GSI：兜底通用适配
-
-刷入后 `module.prop` 描述会显示「识别到的系统」和「当前生效的字体」。
-
-#### 2.3 切换是原子的
-
-字体切换最怕「改一半」。所以切换严格分三步，任何一步失败都不会破坏当前生效的字体：
-
-1. **生成**：先把要用的字体文件准备到临时暂存目录。自带挂载模式只记录「槽位 → 字体」的映射，模块目录里不留副本；管理器模式优先用硬链接，同样不额外占空间；
-2. **校验**：需要复制的文件逐字节比对大小，槽位数为 0 或任何一步出错立即中止；
-3. **提交**：最后一步才把新的映射表和清单整体替换上去。
-
-失败时会提示「生成字体文件失败（存储空间不足？），已保留原来的字体」。字体文件同时会被设为 644 权限和 SELinux 的 `system_file` 上下文。
-
-#### 2.4 生效是「实测」的
-
-「实际挂载 / 实际生效检测」是真的去比对文件身份，而不是界面显示切了就算：
-
-- 自带挂载模式下，目标就是 bind mount 过来的同一个文件，设备号:inode 必然与字体库里的源文件一致，一致才算生效；
-- 交给管理器挂载时（会经过 overlay / tmpfs，inode 不同），自动退化为逐文件大小比对；
-- 每次开机的挂载结果（成功 / 失败 / 跳过多少个）都会记录，WebUI 直接显示；若本次开机没有执行自带挂载，页面会提示，诊断报告里会说明原因（多为管理器不支持 post-mount）。
-
-#### 2.5 开机保护
-
-选完字体后的第一次重启最危险。模块的做法：
-
-- 选字体后写一个 `.booting` 哨兵；
-- 下次开机时若哨兵还在（说明上一次没走到开机完成），自动撤销全部字体文件、清空映射表、把选择恢复成「无字体」，并留下 `rescued` 标记，WebUI 会提示「上次开机失败，已自动恢复」；
-- 只有真的选过字体才会看守，平时开机开销为零。
-
-这是尽力而为的保护：极端情况（卡在系统启动完成之前）可能还需要再重启一次才能恢复。这也是模块默认保持「无字体」、并且从不修改系统分区的原因。
-
-#### 2.6 一键体检（诊断报告）
-
-模块自带自检：**在 WebUI 里点「查看诊断报告」，或点模块卡片的「操作」按钮**才会跑（安装阶段不做任何耗时收集，避免刷入卡住）。
-
-点开时先是「快速体检 / 完整报告」两个按钮，并**按本机实际字体数量算出预计耗时**（例如"快速体检 1 分 10 秒 ~ 2 分 40 秒；完整报告 3 分 ~ 7 分"，字体越多越久）。快速体检只算必要字体的指纹（推荐）；完整报告所有字体都算指纹，读盘更多、更慢。
-
-生成时：显示**第 N/6 步 + 进度条 + 百分比 + 已用时间 + 预计剩余时间**，**结论一写完就先显示出来**（不用等全部跑完），可以**随时中止**，也可以**关掉窗口让它在后台继续**（再打开是接着看，不会白跑一遍）。
-
-> 为了不卡手机，生成任务会主动降到最低优先级（CPU nice 19 + 磁盘 idle）并定期让出资源，所以比"全速跑"慢一些 —— 这是故意的：宁可慢一点，也不要让你点什么都点不动。
-
-报告是**结论优先**的：
-
-- **结论**：模块是否被禁用 / 待卸载 / 尚未激活、是否处于安全模式、是否与 Magisk 共存、本次开机的 `post-fs-data` 与 `service` 有没有被执行、挂载能不能成功；
-- **实机挂载实测**：现场取一个真实槽位做 bind 挂载、校验 `设备号:inode`、随即卸载还原——能不能挂当场就有结论，失败会带出真实报错；
-- **槽位与配置**：候选槽位明细、当前替换计划、被「保留」的槽位、设备上全部字体目录清单，以及系统字体配置（fonts.xml / fonts_additional / font_fallback / fonts_customization 与分区、apex 下的）中 sans-serif 族与中文族的原文、配置引用的文件是否存在、所有 `.ttc` 合集及其 face 个数；
-- **实际生效的字体目录（精准适配的关键）**：每个字体目录的真实路径与 `dev:ino`（识别符号链接、判断两个目录是不是同一份）、配置里每个字体名按 Android 规则解析后**框架真正会读的路径**、同名文件在别的目录里的**独立副本**，以及替换计划分别落在哪些目录；
-- **字体来源排查**：字体包（flipfont）、`/data/fonts` 可更新字体、**MIUI / HyperOS 个性字体（主题字体，含与系统同名的那些）**、主题 overlay、设备上已装的字体相关设置——排查「换了字体却没用」；
-- **字体指纹**：字体库里每个文件的 sha256、大小、sfnt 表信息（可判断可变字体）；
-- **开机痕迹与日志**：每次开机 `post-fs-data` / `service` 的执行记录（`/data/adb/custom_font_lib/boot_events.log`）、挂载失败的真实报错（`mount.log`）、KernelSU 日志与内核信息。
-
-点「查看诊断报告」并生成完就会**自动保存**（完整报告连同**原始字体配置文件和系统字体完整清单**一起写在同一个 txt 里）：
-
-- 快速体检 → `Download/快速体检报告.txt`
-- 完整报告 → `Download/完整体检报告.txt`
-- 生成中途（可以随时拿走）→ `Download/未完成的体检报告.txt`
-- 另有一份固定名 `Download/font_diag.txt`，内容 = 最近生成的那一份
-
-遇到问题把其中一个文件发出来，作者就有足够的数据定位，不用来回问。报告最后还附有**每一步耗时**，慢在哪一步一眼可见。
-
-报告是在**后台生成**的：点开弹窗后可以随便关掉，生成完再点一次就能看到；界面不会因为生成报告而卡住。
-
-### 3. 谷歌字体兼容
-
-Chrome、Gmail 等 Google 应用的英文数字，会在 GMS 的 FontsProvider 下载官方 Google Sans 之后变回默认。本模块内置「谷歌字体兼容」开关（WebUI 内操作）：
-
-- **做法**：仅停用 GMS 的 `com.google.android.gms.fonts.provider.FontsProvider` 组件，不卸载、不清数据、不动账户；随后结束 GMS 与谷歌商店进程，让已缓存的下载字体失效；
-- **效果**：Chrome、Gmail 等应用的英文数字回退到系统字体（即你选的字体），立即生效，无需重启；
-- **可逆**：随时一键「关闭兼容」；卸载模块时自动恢复，且只恢复本模块自己停用过的组件（记录在字体库的 `.gms_owned`），你本来就手动停用过的不会被越权改动。
-
-### 4. GitHub 在线更新
-
-- WebUI 里可以**检查更新、查看更新日志、一键下载并安装**，不用再去网盘找新版；
-- **每次打开 WebUI 都会自动检查一次更新**（右上角也会显示上次检查的结果），不会再出现「管理器提示有更新、WebUI 里看不到」的情况；
-- 先校验再安装：校验 sha256（发布时由 GitHub Actions 自动写入）和包内模块 ID，任何一项不符都不会安装；
-- 下载安装完成后，「下载并安装」按钮会变成红色的 **「立即重启生效」**，点它直接重启；刷新页面也会保持这个状态，直到重启完成；
-- Magisk / KernelSU / APatch 管理器的模块列表也会显示「有更新」；
-- 更新 / 覆盖安装**不会清空字体库和设置**，重启后自动恢复你上次选的字体。
-
-### 5. 安全、隐私与卸载
-
-- **权限与网络**：只做挂载和字体文件管理；除「检查更新」外不联网，不收集、不上报任何信息；
-- **系统分区**：只读挂载，绝不写入；不修改 `fonts.xml` 等字体配置；
-- **冲突检测**：发现同时启用了其他字体模块，会在安装界面、WebUI 和模块描述里提醒；
-- **卸载**：在管理器中禁用模块即停止全部替换；点「卸载」会恢复本模块停用过的谷歌组件，并删除字体库 `/data/adb/custom_font_lib`。
-
-### 💡 已知局限
-
-- **个别应用（如 Play 商店）可能不跟随**：这类应用在部分 ROM / 元模块上会被**按应用隔离**（模块的字体在系统层面已生效，但该应用进程里看不到）。自查：`nsenter -t $(pidof 该应用) -m -- ls -l /system/fonts/Roboto-Regular.ttf` 与其他应用对比大小即可判断。可试：切换元模块挂载后端 / 停用元模块 / 在管理器中调整该应用的「卸载模块」配置；
-- **QQ、微信等个别页面**：走独立的渲染逻辑或自带字体，不会随系统改变；
-- **输入法 / 键盘**：多数输入法自带字体或用独立渲染，**键盘上的字通常不会跟着变**，这属正常现象；
-- **游戏、阅读器、网页 CSS 字体、图片文字**：不经过系统字体，不受影响；
-- **小程序 / 内置浏览器里的网页内容（WebView）**：这类页面由 WebView 渲染进程负责，而它在 KernelSU 系管理器上会被**无条件**「卸载模块」，所以这类内容里的字体不受影响（和上面「网页 CSS 字体」同类，属正常现象）；
-- **桌面 / 设置里变了、但 App 里没变**：这是 Root 管理器的「**默认卸载模块**」造成的（KernelSU 系**默认就是开的**）——它会在每个应用自己的进程里把模块挂载摘掉。**到管理器里关掉「默认卸载模块」**（或只给那一个应用关掉「卸载模块」），重启后再看即可。诊断报告第 11 节会**直接判定**这种情况，并给出处理办法；
-- **导入的字体必须是单文件 `.ttf` / `.otf`**：`.ttc` 合集不能直接导入，请先用 `tools/optimize_font.py --face 0` 取出单个字体（电脑或手机 Termux 均可，见第六节）。**注意区分**：这是说「你要导入的字体」——而**系统里原有的 `.ttc` 合集本模块会自动处理**（会按 face 数合成替换，见更新日志）；
-- **在系统设置里选的字体（主题 / 字体包）**：MIUI、三星、vivo 这类机型会把你在「字体大小和样式」里选的字体放在单独目录，**优先级高于系统字体目录**。本模块**默认不动它** —— 你在设置里选什么就是什么。想让模块连这些目录一起接管（**替换得更全**，不用再去设置里切回「默认」），请打开界面上的「也替换『设置里选的字体』」开关。
-- **系统的「字体粗细」滑杆**：它调的是**可变字体**的 wght 轴。导入普通单字重字体时滑杆不会有变化 ——
-  这是字体本身的限制（不是模块的问题）。想要粗细可调请导入**可变字体**（文件名常带 `VF` / `Variable`）；
-  只是想让"加粗"有用，把同族的 Bold 一起导入即可（见第四节「导入字体」）。
-- **部分厂商 ROM 的非标准字体槽**：欢迎附诊断报告反馈，会按报告补进内置清单。
-
----
-
-## 二、刷前准备与避坑指南（必看！）
-
-- **Root 权限环境**：支持 Magisk（v20.4+）/ KernelSU / APatch。
-- **不需要元模块**：模块自带挂载，KernelSU / APatch 用户无需先装 Hybrid Mount 等元模块。
-- **KernelSU / APatch 用户建议关闭「默认卸载模块」**：打开管理器设置，找到【默认卸载模块】并关闭，避免部分应用被隔离后看到的是系统默认字体。
-- **停用其他字体模块**：多个字体模块会互相覆盖，刷入前请先停用。
-- **Magisk 用户**：Magisk 没有 WebUI 入口，需要安装 [KsuWebUI](https://github.com/5ec1cff/KsuWebUIStandalone)（或 WebUI X）来打开管理界面。
-
----
-
-## 三、关键设置：解决「部分生效 / 没完全变」问题
-
-### 小米 / 澎湃系统
-
-本模块是**直接按目标文件 bind 挂载**（并且会按系统字体配置解析出框架真正读取的路径），一般刷入重启即可，不需要再手动切一次字体。
-
-只有一种情况需要你动一下手：**手机上设置过「个性字体 / 主题字体」**。
-
-- **现象**：重启后有的地方变了、有的地方没变（例如设置界面变了但桌面没变），或者干脆没变；
-- **原因**：MIUI / HyperOS 的个性字体会放在 `/data/system/theme/fonts/` 之类的目录里，由主题机制接管，优先级高于 `/system/fonts`，甚至会顶替同名的系统字体；
-- **确认方法**：打开 WebUI ➔「查看诊断报告」，看**第 7 节（字体来源排查）**里"MIUI / HyperOS 个性字体"那一段——如果列出了与系统同名的字体，就是它在接管；
-- **解决方法**：
-  1. 打开手机 **设置 ➔ 显示 ➔ 字体大小和样式**（不同版本叫「系统个性化 ➔ 字体」）；
-  2. 把字体切成 **默认**（或【小米兰亭Pro】）；
-  3. 重启一次，本模块的替换就会全面生效。
-
-> 该步骤仅 MIUI / HyperOS 需要。ColorOS、OriginOS、原生系统一般刷入重启即可。
-
-> 该步骤仅 MIUI / HyperOS 需要。ColorOS、OriginOS、Flyme、原生系统一般刷入重启即可。
-
-### 其他排查
-
-1. 打开 WebUI，看状态栏「实际挂载」是否显示成功；
-2. 点「查看诊断报告」，看「实际生效检测」是否接近已替换的槽位数；
-3. 如果提示「本次开机没有执行自带挂载」，在设置里改为「交给管理器挂载」后重新选字体、重启；
-4. 仍然不行，把「查看诊断报告」生成的报告附在 Issue 里反馈——报告是结论优先的，里面已经包含判断结论、槽位明细、系统字体配置原文、字体指纹、每一步耗时与日志，不用再额外提供别的东西。
-
----
-
-## 四、详细刷入与使用教程
-
-### 1. KernelSU / APatch
-
-1. 打开管理器，进入【模块】页面，点击「从存储安装」，选中下载好的 `custom-font-switcher.zip`；
-2. 刷入完成后重启手机；
-3. 重启后进入【模块】列表，找到「自定义字体切换模块」，点击 **WebUI** 按钮打开管理界面；
-4. 导入字体 ➔ 点选字体 ➔ 点「立即重启生效」。
-
-### 2. Magisk
-
-1. 打开 Magisk，进入【模块】页面，点击「从本地安装」，选择 `custom-font-switcher.zip`；
-2. 刷入完成后重启手机；
-3. 安装 KsuWebUI（包名 `io.github.a13e300.ksuwebui`）；
-4. 回到 Magisk【模块】列表，点模块卡片上的 **「操作」** 按钮即可调起管理界面；
-5. 导入字体 ➔ 点选字体 ➔ 点「立即重启生效」。
+> [!TIP]
+> 模块本体不内置任何字体。刷入后默认「无字体」，不会改动系统。
+> 导入字体、选择字体、重启生效；选「无字体」即可恢复系统默认。
+>
+> 普通用户只需要看 [快速开始](#quickstart)。  
+> 想了解为什么换字体只变一半、为什么 Play 商店不跟随，直接看 [核心机制](#core)。
+
+<a id="features"></a>
+
+## ✨ 功能特性
+
+<table>
+<tr>
+<td width="25%" align="center" valign="top">
+<a href="#mount"><h3>🛡️ 自带挂载</h3></a>
+<sub>Magisk / KernelSU / APatch 通用<br>KSU 系不需要元模块</sub>
+</td>
+<td width="25%" align="center" valign="top">
+<a href="#slots"><h3>🎯 真实槽位</h3></a>
+<sub>按本机实际字体文件替换<br>不套固定清单，不漏槽</sub>
+</td>
+<td width="25%" align="center" valign="top">
+<a href="#atomic"><h3>⚛️ 原子切换</h3></a>
+<sub>先生成、再校验、最后提交<br>失败保留原字体</sub>
+</td>
+<td width="25%" align="center" valign="top">
+<a href="#boot"><h3>🪂 开机保护</h3></a>
+<sub>检测到开机未完成<br>自动撤回字体并恢复</sub>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top">
+<a href="#google"><h3>🌐 Google 兼容</h3></a>
+<sub>找回 Play 商店 / Chrome / Gmail 字体</sub>
+</td>
+<td align="center" valign="top">
+<a href="#hook"><h3>🪝 FontBridge Hook</h3></a>
+<sub>在目标应用内接管字体读取</sub>
+</td>
+<td align="center" valign="top">
+<a href="#adapt"><h3>🧩 应用适配</h3></a>
+<sub>官方 / 社区 / 本地<br>可投票、纠错、上传</sub>
+</td>
+<td align="center" valign="top">
+<a href="#update"><h3>🔄 在线更新</h3></a>
+<sub>GitHub + 阿里云 OSS<br>同一包、同一 SHA256</sub>
+</td>
+</tr>
+</table>
+
+> **只做一件事，但做完整：**  
+> 系统字体槽位替换 + Google 兼容 + FontBridge Hook 应用内注入 + 官方 / 社区 / 本地适配。
+
+## 🖼️ 一眼看懂
+
+<p align="center">
+<img src="docs/assets/03-mount-modes.png" alt="挂载方式" width="88%">
+</p>
+
+<p align="center">
+<img src="docs/assets/04-slot-discovery.png" alt="槽位发现" width="88%">
+</p>
+
+<a id="quickstart"></a>
+
+## 🚀 快速开始
+
+### 1. 选择安装方式
+
+| 环境 | 安装 | WebUI |
+|---|---|---|
+| **KernelSU / SukiSU / APatch** | 管理器 → 从存储安装 → 重启 | 模块卡片直接打开 |
+| **Magisk v20.4+** | Magisk → 模块 → 本地安装 → 重启 | 需要 KsuWebUI / WebUI X |
+
+推荐流程：
+
+```text
+停用其他字体模块
+→ 关闭 KernelSU / APatch 的「默认卸载模块」
+→ 安装本模块
+→ 重启
+→ 打开 WebUI
+→ 导入字体
+→ 选字体
+→ 重启生效
+```
 
 ### 2. 导入字体
 
-- **推荐**：点「选择字体文件（可多选）」，在内置文件浏览器里勾选一个或多个 `.ttf` / `.otf`，一次导入，直接复制，速度很快；
-- **备用**：「改用系统选择器」，经 WebView 分块传输，大字体会比较慢；
-- 导入后可以点卡片上的 ✎ 修改名称。
-- **想让"加粗"真的变粗**：把同一族的几个字重一起导入（如 `字体-Regular.ttf`、`字体-Bold.ttf`，有 Light / Medium 更好）。
-  同一族的文件会自动认成一组，卡片上会显示「**同族 N 个字重**」；只导入 Regular 的话，加粗只是系统原样显示，不会有变化。
-  导入完成后界面会直接告诉你这个字体能不能加粗、缺哪些文字。
+支持：
 
----
-
-## 五、WebUI 状态与生效说明
-
-由于系统机制限制，切换字体后不会自动重启，页面上提供了状态提示：
-
-- **当前实际生效**：此时此刻系统正在使用的字体；
-- **待生效（下次重启后）**：你刚点选、已生成好的新字体；
-- **已替换槽位 / 实际挂载**：本次替换了多少个字体槽、开机时成功挂载了多少个。
-
-生效方法：选好字体后，点击页面底部的「立即重启生效」，或自行手动重启手机。
-
-**高级设置**：
-
-- 保留日韩及其他文字的字体槽（推荐开启）；
-- 保留衬线 / 等宽 / 时钟 / 展示 / 斜体槽（推荐开启）；
-- 模块自带挂载（推荐开启）。
-
-修改设置后会按当前选择自动重新生成，重启生效。WebUI 支持深浅色跟随系统、主题切换与过渡动画。
-
----
-
-## 六、字体精简工具（可选，电脑或手机均可）
-
-体积很大的字体（几十 MB）会占用更多内存、首次加载更慢。刷机包 `tools/optimize_font.py` 可以精简字体、把可变字体转成静态、从 TTC 合集里取出单个字体。
-
-**电脑上：**
-
-```sh
-pip install fonttools
-python optimize_font.py 原字体.ttf -o 精简后.ttf --family "My Sans"
-python optimize_font.py 原字体.ttf -o out.ttf --wght 400        # 可变字体转静态
-python optimize_font.py 合集.ttc -o out.ttf --face 0            # 从 TTC 合集取出单个字体
+```text
+TTF / OTF / WOFF / WOFF2 / ZIP
+TTC 需要先用字体工具箱或 tools/optimize_font.py 拆开
 ```
 
-**手机上（Termux）：**
+导入后：
 
-1. 安装 Termux，执行 `pkg install python`，再执行 `pip install fonttools`；
-2. 把刷机包 zip 里的 `tools/optimize_font.py`，以及要处理的字体放到手机存储里（如 Download 目录）；
-3. 先执行一次 `termux-setup-storage` 授权存储，然后：
-
-```sh
-cd ~/storage/downloads
-python optimize_font.py 原字体.ttf -o 精简后.ttf --family "My Sans"
+```text
+可以多选
+可以重命名
+可以备份 / 恢复字体库
+支持可变字体（Variable Font）
 ```
 
-精简后的文件回到模块 WebUI 里导入即可。手机处理几十 MB 的字体会比电脑慢不少，并且比较吃内存，处理时请保持 Termux 在前台。
+### 3. 应用字体
 
-默认保留拉丁 / 标点 / 假名 + GB2312 简体 + Big5 常用繁体（约 1.2 万字），冷门字会回退到系统字体。
+```text
+字体库 → 点字体卡片 → 点「应用」
+→ 页面显示待生效
+→ 重启
+```
 
----
+不想换的时候选「无字体」，重启即可恢复系统默认。
 
-## 七、免责声明
+### 4. 可选：安装 FontBridge Hook
 
-- 本模块仅供机友交流学习与美化测试，请勿用于任何商业用途；
-- 本模块不附带任何字体，请自行确认所用字体的版权与授权，**不要在 Issue 中上传无授权的商业字体**；
-- 使用 Root 模块存在风险，请确保自己知道如何进入安全模式或在管理器中禁用模块。
+只有需要 **Play 商店 / Chrome / Gmail / 应用内字体** 时才需要。
+
+```text
+模块 → Hook 卡片 → 安装 / 更新
+→ 选择本地 ZIP / 阿里云 OSS / GitHub
+→ 重启
+→ LSPosed 启用 FontBridge
+→ 勾选 Play 商店 + Google Play 服务
+→ 需要适配第三方 App 时再勾目标 App
+```
+
+Hook 是独立 ZIP，不会被管理器当作模块刷入。
+
+<details>
+<summary><b>Magisk 用户：没有 WebUI 入口怎么办？</b></summary>
+
+<br>
+
+先安装以下任意一个：
+
+- [KsuWebUIStandalone](https://github.com/5ec1cff/KsuWebUIStandalone)
+- WebUI X
+
+然后：
+
+```text
+Magisk → 模块 → 本模块卡片「操作」
+→ 导入字体 → 选字体 → 重启
+```
+
+</details>
+
+<details>
+<summary><b>KernelSU / APatch 用户：为什么建议关闭「默认卸载模块」？</b></summary>
+
+<br>
+
+部分系统 / 管理器会按应用隔离模块挂载，导致：
+
+```text
+桌面字体变了，某些 App 里没变
+```
+
+到管理器设置里关闭：
+
+```text
+默认卸载模块
+```
+
+再重启检查。  
+也可以只给单个应用关闭「卸载模块」。
+
+</details>
+
+<a id="core"></a>
+
+## 🧩 核心机制
+
+### 1. 自带挂载，而不是改系统分区 <a id="mount"></a>
+
+本模块使用 **bind mount**：
+
+```text
+字体库文件
+→ 绑定挂载到真实字体槽
+→ 系统读取 /system/fonts/xxx.ttf 时读到字体库文件
+→ 物理分区一个字节都不改
+```
+
+挂载后立即设为只读：
+
+```text
+remount,bind,ro
+```
+
+所以：
+
+- 不写 `/system`
+- 不改 `fonts.xml`
+- 运行期不可写
+- 所有槽位共用同一份字体，不重复占空间
+- 重启自动还原，不存在残留
+
+覆盖范围包括：
+
+```text
+/system
+/product
+/my_product
+/my_stock
+/odm
+/vendor
+/oplus_product
+/prism
+```
+
+还会补挂：
+
+```text
+/data/system/fonts/theme_webview
+/data/system/theme/fonts
+```
+
+这样 WebView、主题字体也会一起变化。
+
+### 2. 为什么不用固定槽位清单 <a id="slots"></a>
+
+不同 ROM 的字体槽差异很大：
+
+```text
+HyperOS 几十个
+ColorOS 上百个
+OriginOS / Flyme / AOSP 各不相同
+同一系统升级后还会变
+```
+
+固定清单会漏槽或乱铺。模块会：
+
+```text
+读取 fonts.xml 等主文字族
++ 内置 HyperOS / ColorOS / OriginOS / Flyme / AOSP 已验证清单
++ 厂商命名规则扫描
++ 自动发现未知厂商分区
+```
+
+最后只保留**真实存在的文件**，排除符号链接、系统目录和高风险槽位。
+
+默认保留：
+
+```text
+日韩 / Emoji / 符号 / 衬线 / 等宽 / 时钟 / 展示 / 斜体
+```
+
+想全换，到「替换范围（高级）」关闭对应保留开关。
+
+<p align="center">
+<img src="docs/assets/04-slot-discovery.png" alt="槽位发现" width="88%">
+</p>
+
+### 3. 原子切换 <a id="atomic"></a>
+
+切换分三步：
+
+```text
+生成 → 校验 → 提交
+```
+
+任何一步失败：
+
+```text
+保留旧字体
+清掉临时文件
+不会留下半套字体
+```
+
+字体统一设置：
+
+```text
+644 权限
+system_file SELinux 上下文
+```
+
+<p align="center">
+<img src="docs/assets/05-atomic-switch.png" alt="原子切换" width="88%">
+</p>
+
+### 4. 实际挂载是“实测”的 <a id="actual"></a>
+
+不是 UI 显示切换了就算成功。
+
+- 自带挂载：比对设备号 + inode，必须和字体库源文件一致；
+- manager 模式：逐文件比对大小；
+- 每次开机记录：实际挂载、实际生效、跳过数量；
+- 计划比开机新时明确提示「已写入，等重启挂载」；
+- 诊断报告会列出失败槽位和原因。
+
+### 5. 开机保护 <a id="boot"></a>
+
+选完字体后的第一次重启最危险。
+
+模块会写 `.booting` 哨兵：
+
+```text
+选字体 → 写哨兵
+下次开机
+→ 哨兵还在？
+→ 自动撤销字体文件
+→ 清空映射
+→ 恢复「无字体」
+→ 留下 rescued 标记
+```
+
+只有选过字体才看守，平时零开销。  
+极端情况可能还需再重启一次。
+
+<p align="center">
+<img src="docs/assets/11-boot-protection.png" alt="开机保护" width="88%">
+</p>
+
+### 6. Google 字体兼容 <a id="google"></a>
+
+普通模块只能换系统槽位。  
+Play 商店通过 GMS 字体提供器、缓存 Google Sans / ProductSans，部分版本还在 APK 或私有缓存里，所以会出现：
+
+```text
+系统字体换了，Play 商店还是原样
+```
+
+本模块分三层：
+
+```text
+普通模块       → 系统字体槽位
+Google 兼容   → GMS FontsProvider / 缓存
+FontBridge    → 应用进程内接管字体读取
+```
+
+Google 兼容会：
+
+- 停用 GMS 的 `FontsProvider` 组件；
+- 结束 GMS、Play 商店、Chrome、Gmail、Maps、Gemini、Google 搜索等进程；
+- 不卸载、不清数据、不动账号；
+- 没有 Hook 时不假装可用；Hook / LSPosed 状态不完整会自动关闭。
+
+<p align="center">
+<img src="docs/assets/02-google-layers.png" alt="Google 兼容" width="88%">
+</p>
+
+### 7. FontBridge Hook <a id="hook"></a>
+
+App 把字体放进 APK、assets、私有文件，或在 Java 里自建 `Typeface` 时，系统级替换碰不到。
+
+Hook 在目标进程内接管：
+
+```text
+Typeface.create
+Typeface.Builder
+FontsContract
+Resources.getFont
+ContentResolver.query
+WebView CSS
+```
+
+特性：
+
+- 独立 ZIP，不内置 APK；
+- 本地 ZIP / 阿里云 OSS / GitHub 安装；
+- 解压、找 APK、`pm install -r`、清理临时目录；
+- 卡片显示当前版本、最新版本、LSPosed 状态；
+- 已是最新时，不再重复下载，直接让你选本地 ZIP。
+
+<p align="center">
+<img src="docs/assets/06-hook-injection.png" alt="FontBridge Hook" width="88%">
+</p>
+
+LSPosed 作用域：
+
+```text
+Play 商店
+Google Play 服务
+需要适配的第三方 App
+```
+
+### 8. 应用字体适配 <a id="adapt"></a>
+
+分类固定：
+
+```text
+官方适配 / 社区适配 / 本地适配 / 未适配
+```
+
+- **官方**：只收建议，不显示投票计数，不能被社区覆盖；
+- **社区**：认同 / 纠正；一设备一票，可改票；
+- **本地**：可删除，只删 FontBridge 配置，不删应用；
+- **未适配**：LSPosed 勾选目标 App → 开始扫描 → 自动打开 App → 操作几秒 → 完成；
+- **上传**：成功自动迁移到社区，失败保持本地；
+- **下架 / 移除** 都归本地适配，本地配置不会消失。
+
+<p align="center">
+<img src="docs/assets/07-app-adaptation.png" alt="应用字体适配" width="88%">
+</p>
+
+### 9. 更新与镜像 <a id="update"></a>
+
+更新页支持：
+
+```text
+检查更新
+更新日志
+下载并安装
+```
+
+下载源：
+
+- GitHub Release
+- 阿里云 OSS 国内镜像
+
+同一个 zip、同一个 SHA256。  
+下载后仍会校验大小、SHA256、解包、安装，再提示重启。
+
+Root 管理器的 `updateJson` 仍指向 GitHub；Hook 更新检测优先阿里云，3 秒失败回退 GitHub，再失败回退本地。
+
+<a id="toolbox"></a>
+
+## 🧰 字体工具箱
+
+字体工具箱是**可选插件**，独立更新，不装也能正常用模块本体。
+
+当前版本：
+
+```text
+engine 1.3.2 / 13002
+```
+
+能做什么：
+
+```text
+静态多字重合成可变字体
+可变字体拆静态
+字重裁剪 / 改默认值
+字体瘦身
+TTF ↔ OTF / WOFF
+TTC 打包 / 拆分
+字体体检 / 体积分析 / 字体差分 / 查重
+整库修复
+冒号位置调整
+字符颜色
+```
+
+新版工具箱还支持：
+
+```text
+所有选字体列表都可以「本地选择」
+不需要先导入字体库
+单选 / 多选
+选完字体后选择导出目录
+产物直接导出，不导入字体库
+生成完成自动关闭工具箱并提示路径
+```
+
+插件安装、更新、卸载都在模块内完成，带 Ed25519 签名校验，篡改包会被拒绝。
+
+<p align="center">
+<img src="docs/assets/09-temp-root.png" alt="临时 root 排障" width="88%">
+</p>
+
+<a id="compatibility"></a>
+
+## 📱 兼容性
+
+### 系统
+
+| 系统 | 状态 |
+|---|---|
+| HyperOS / MIUI / 澎湃 OS | 重点适配 |
+| ColorOS（OPPO / 一加 / realme） | 重点适配 |
+| OriginOS（vivo / iQOO） | 重点适配 |
+| Flyme | 重点适配 |
+| One UI / MagicOS / EMUI / HarmonyOS AOSP | 通用适配 |
+| Nothing OS / 红魔 / 原生 / Pixel / GSI | 兜底通用 |
+
+不同 ROM 的字体目录差异很大，例如：
+
+```text
+HyperOS：MiSans / Mitype
+ColorOS：OSans
+Flyme：FlymeNumber
+红魔：RedMagicDigit
+```
+
+模块按本机实际存在的文件生成槽位，不会硬套别的机型清单。
+
+### Root 管理器
+
+| 管理器 | 支持 |
+|---|---|
+| Magisk v20.4+ | 支持，WebUI 需 KsuWebUI / WebUI X |
+| KernelSU / SukiSU / APatch | 支持，不需要元模块 |
+| 临时 root | 可用；重启后 root 消失，字体恢复属正常 |
+
+### 已知限制
+
+- Play 商店依赖 Hook + LSPosed，没 Hook 不保证；
+- Gemini 等应用可能异常，关闭兼容并重启；
+- Flutter / native 自绘字体不在 Hook 范围；
+- QQ / 微信个别页面不跟随系统；
+- 游戏、阅读器、网页指定字体、图片文字不受影响；
+- TTC 不能直接导入，需要先拆；
+- 工作资料 / 分身用户可能不生效；
+- 部分严格应用在自带挂载下可能闪退，可切元模块挂载；
+- 非标准字体槽需要反馈补充；
+- 切换字体需要重启后才会更新实际挂载。
+
+## 🔐 安全与隐私
+
+```text
+只做挂载和字体管理
+只读挂载，不写系统分区
+不改 fonts.xml
+除更新 / 下载 / 社区上传 / 投票 / 建议 / 诊断报告外不联网
+不收集手机号、账号、通讯录、IMEI、App 列表、照片、聊天、位置
+不卖数据，没有广告
+```
+
+卸载时会：
+
+```text
+停止字体替换
+恢复本模块停用的 Google 组件
+删除字体库 / 适配目录 / 图标缓存 / manifest
+卸载 Hook APK 并清数据
+```
+
+如果还装着子项目，会保留共享字库。
+
+<a id="faq"></a>
+
+## ❓ 常见问题
+
+<details>
+<summary><b>刷入后为什么没有立即变化？</b></summary>
+
+<br>
+
+字体是挂载生效的。  
+选完字体后需要重启，页面会显示「待生效」。  
+重启后看「实际挂载 / 实际生效」数字。
+
+</details>
+
+<details>
+<summary><b>桌面变了，某些 App 没变？</b></summary>
+
+<br>
+
+先检查：
+
+1. 是否重启；
+2. KernelSU / APatch 是否关闭「默认卸载模块」；
+3. 是否还有别的字体模块 / 主题字体缓存；
+4. 目标 App 是否把字体打进 APK 或自绘字体。
+
+Play 商店 / Chrome / Gmail 需要 Hook + Google 兼容。
+
+</details>
+
+<details>
+<summary><b>字体换了，但 Play 商店没变？</b></summary>
+
+<br>
+
+1. 安装 FontBridge Hook；
+2. LSPosed 启用 FontBridge；
+3. 勾选 Play 商店 + Google Play 服务；
+4. 模块内开启 Google 兼容；
+5. 强制停止商店 / 重启。
+
+没有 Hook 时，Google 兼容不会假装生效。
+
+</details>
+
+<details>
+<summary><b>为什么只换了一半界面？</b></summary>
+
+<br>
+
+常见原因：
+
+- 只替换了固定清单，漏掉厂商分区；
+- 系统把字体放在主题目录，优先级更高；
+- 应用自带字体或使用独立渲染；
+- 管理器按应用隔离了模块挂载。
+
+先看诊断报告的「实际生效字体目录」和「字体来源排查」。
+
+</details>
+
+<details>
+<summary><b>TTC 为什么不能直接导入？</b></summary>
+
+<br>
+
+TTC 是字体合集，不是一个字体文件。  
+请先用字体工具箱「拆 TTC」或：
+
+```bash
+python tools/optimize_font.py --face 0 字体.ttc
+```
+
+再导入拆出来的单字体。
+
+</details>
+
+<details>
+<summary><b>临时 root 重启后字体为什么恢复？</b></summary>
+
+<br>
+
+临时 root 重启后 root 消失，bind mount 也消失。  
+字体恢复系统默认是正常现象，不需要额外卸载或清数据。
+
+</details>
+
+<details>
+<summary><b>卸载模块后字体还没恢复？</b></summary>
+
+<br>
+
+按顺序：
+
+1. 正常重启一次；
+2. 系统设置 → 字体 → 切回默认；
+3. 主题商店 → 恢复默认主题字体；
+4. 仍异常再反馈机型、系统版本、诊断报告。
+
+不要反复刷模块，先重启。
+
+</details>
+
+## ⬇️ 下载
+
+<p align="center">
+
+<a href="https://github.com/ayss2188/custom-font-switcher/releases/latest">
+<img src="https://img.shields.io/badge/GitHub-下载最新版-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub 下载">
+</a>
+<a href="https://cfs-downloads-q2188366745.oss-cn-hangzhou.aliyuncs.com/module/custom-font-switcher-v1.6.4.zip">
+<img src="https://img.shields.io/badge/阿里云OSS-国内镜像-ff6a00?style=for-the-badge&logo=alibabacloud&logoColor=white" alt="阿里云 OSS">
+</a>
+<a href="CHANGELOG.md">
+<img src="https://img.shields.io/badge/更新日志-查看-0ea5e9?style=for-the-badge&logo=gitbook&logoColor=white" alt="更新日志">
+</a>
+
+</p>
+
+反馈问题时请带上：
+
+```text
+机型 / 系统版本 / 模块版本
+诊断报告
+是否能复现
+是否安装 Hook / LSPosed
+目标 App 名称与 LSPosed 作用域
+```
+
+只发一句「不能用」很难定位；有报告和复现步骤会快很多。
+
+## 🙏 相关项目
+
+- [保时捷字体模块](https://github.com/ayss2188/porsche-font)：内置 718 / 911 / GT3 三套配色，装完即用
+- [FontBridge](https://github.com/ayss2188/custom-font-switcher)：应用内字体 Hook
+- [KsuWebUIStandalone](https://github.com/5ec1cff/KsuWebUIStandalone)：Magisk WebUI 入口
+
+主项目和保时捷子项目不能同时安装。  
+想自己挑字体 → 自定义字体切换；想装完就用 → 保时捷字体。
+
+## 📌 项目状态
+
+```text
+主项目：v1.6.4 / 160400
+字体工具箱：1.3.2 / 13002
+维护：个人项目，为爱发电
+```
+
+如果这个项目帮到了你，点一个 Star 就是最大的支持。
+
+<p align="center">
+<a href="https://github.com/ayss2188/custom-font-switcher/stargazers">
+<img src="https://api.star-history.com/svg?repos=ayss2188/custom-font-switcher&type=Date" alt="Star History" width="80%">
+</a>
+</p>
+
+## ⚠️ 免责声明
+
+本模块仅供机友交流学习与美化测试，请勿用于任何商业用途。  
+模块不附带任何字体，请自行确认所用字体的版权与授权。  
+使用 Root 模块存在风险，请确保自己能进安全模式或在管理器中禁用模块。
 
 <div align="center">
 
-**作者：暗影双生**
+**Made with ❤️ by 暗影双生**
+
+<a href="#top">回到顶部</a>
 
 </div>
