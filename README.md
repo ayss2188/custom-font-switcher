@@ -34,6 +34,7 @@ Magisk · KernelSU · SukiSU · APatch 通用
 <a href="#compatibility"><img src="https://img.shields.io/badge/📱_兼容性-0f172a?style=for-the-badge" alt="兼容性"></a>
 <a href="#faq"><img src="https://img.shields.io/badge/❓_常见问题-0f172a?style=for-the-badge" alt="常见问题"></a>
 <a href="#donate"><img src="https://img.shields.io/badge/❤️_支持-0f172a?style=for-the-badge" alt="支持"></a>
+<a href="#download"><img src="https://img.shields.io/badge/⬇️_下载-0f172a?style=for-the-badge" alt="下载"></a>
 
 </div>
 
@@ -721,6 +722,8 @@ python tools/optimize_font.py --face 0 字体.ttc
 
 > 名单只显示公开记录；金额、留言和日期以管理端为准。  
 > 不想公开的话可以联系我移除。
+
+<a id="download"></a>
 
 ## ⬇️ 下载
 
