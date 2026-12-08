@@ -573,9 +573,9 @@ If it helps you, you can buy me a cup of tea. Donations are voluntary and do not
 <p align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/support-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/support-light.png">
-  <img src="docs/assets/support-light.png" alt="WeChat support QR" width="300">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/en/support-dark-en.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/en/support-light-en.png">
+  <img src="docs/assets/en/support-light-en.png" alt="WeChat support QR" width="300">
 </picture>
 
 <br>
