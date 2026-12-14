@@ -12,9 +12,9 @@
 
 | Item | Value |
 |---|---:|
-| Public donors | **3** |
-| Total | **¥37.76** |
-| Last sync | 2026-12-10 |
+| Public donors | **4** |
+| Total | **¥47.76** |
+| Last sync | 2026-12-14 |
 
 > README badges read `donors.json` directly.  
 > This page is synced by [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) every 5 minutes.
@@ -23,6 +23,7 @@
 
 | Date | Name | Amount | Note |
 |---|---|---:|---|
+| 2026-12-14 | 匿名 | ¥10.00 | — |
 | 2026-12-10 | └(^涛^)┘ | ¥18.88 | 感谢，辛苦 |
 | 2026-11-25 | Avaricious_Ey | ¥10.00 | — |
 | 2026-10-20 | 相思愁 | ¥8.88 | — |
