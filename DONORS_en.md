@@ -14,7 +14,7 @@
 |---|---:|
 | Public donors | **4** |
 | Total | **¥47.76** |
-| Last sync | 2026-12-21 |
+| Last sync | 2026-12-14 |
 
 > README badges read `donors.json` directly.  
 > This page is synced by [`.github/workflows/sync-donors.yml`](.github/workflows/sync-donors.yml) every 5 minutes.
