@@ -1,0 +1,43 @@
+# FontBridge Native v1.0
+
+## 它是什么
+
+FontBridge Native 是一个通过 Zygisk 注入到 App 进程里的原生组件，是 FontBridge 的可选搭配组件。
+
+它和 FontBridge Hook 的分工不同：
+
+```text
+Hook：应用内 Java 字体替换
+Native：进程级系统字体文件重定向，以及 WebView / XWeb 调试支持
+```
+
+Hook 主要处理走 Java Typeface 的字体；有些 App 会直接读取系统字体文件，或者使用原生渲染流程，这时需要 Native 在进程里拦截文件打开操作，把系统字体文件重定向到用户选择的字体。两者同时安装时是增强模式，只安装 Hook 时是基础模式。
+
+## 能做什么
+
+- Zygisk arm64 / armv7 原生组件。
+- 系统字体文件重定向：让直接读取系统字体文件的应用也使用用户字体。
+- 强制开启 WebView debugging，并尽力开启 XWeb debugging，为网页字体处理提供调试基础。
+- 配合 CDP daemon 处理网页字体注入。
+- 支持全局开关和本地应用列表。
+- 支持本地 ZIP、阿里云 OSS、GitHub 三种安装来源。
+
+## 安装与校验
+
+- 主模块发布包不内置 Native 和 `zygisk/` 文件。
+- 只能从模块 UI 选择本地 Native ZIP，或从阿里云 OSS / GitHub 下载 ZIP 后安装。
+- 安装前会校验 Native 包的签名和 `native.prop` / `module.prop`。
+- 安装完成后需要重启手机才会加载 Zygisk 组件。
+- 卸载 Native 后会标记清理，重启时移除 `zygisk/` 和 Native 运行文件。
+
+## Zygisk 依赖
+
+- Magisk：可以开启 Magisk 内置 Zygisk，或使用 Zygisk Next / ReZygisk。
+- KernelSU / APatch：没有内置 Zygisk，需要 Zygisk Next 或 ReZygisk 之类的提供者。
+- 没有可用的 Zygisk 提供者时，Native 不会注入；Hook 仍可独立工作。
+
+## 本次发布
+
+- 首个公开版本 `v1.0`。
+- 精简为系统字体文件重定向和 WebView / XWeb debugging。
+- 移除旧版 AAssetManager、Skyline / TxtMeasure、Flutter / wxalite、FreeType 等适配线。
