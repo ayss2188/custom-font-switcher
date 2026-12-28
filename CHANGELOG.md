@@ -1,3 +1,151 @@
+> 提前祝大家元旦快乐，新的一年字体顺心、使用愉快！
+
+## v1.6.6
+
+### 版本
+
+- 主模块版本：`v1.6.6`（versionCode `160600`）。
+- 这是从 v1.6.5 到 v1.6.6 的汇总更新，包含 Hook、Zygisk Native、完整报告、开机救援、默认卸载模块提示和界面改动。
+
+### FontBridge Hook 1.1
+
+#### 它是什么，能干什么
+
+FontBridge Hook 是一个通过 LSPosed 加载的应用内字体替换组件。它不修改 APK，也不替换系统字体文件，而是在目标 App 的 Java 字体加载流程里接管 Typeface 的创建，让 App 内置的 GoogleSans、ProductSans 等字体改用用户选择的字体。
+
+传统字体模块一般只能挂载 `system/fonts` 等系统字体文件，对 App 自己打包在 APK 里的字体通常无能为力；Hook 解决的就是这一类应用内字体。它适合那些系统字体已经换了、但 App 内部仍然用自己字体的场景。
+
+#### 本次更新
+
+- 新增扫描和接管：
+  - `androidx.core.content.res.ResourcesCompat.getFont`
+  - `Typeface.CustomFallbackBuilder.build`
+  - `FontFamily.Builder.build`
+- 正常替换流程补齐 `ResourcesCompat` 和 `CustomFallbackBuilder` 的接管，不再只依赖旧的 Typeface 入口。
+- 移除 Hook 内置的 WebViewHooks，应用内字体和网页字体不再由 Hook 重复处理。
+- 保留旧版 wxalite 文件备份恢复清理，升级后不会留下旧的备份文件。
+- 强制接管继续保留，扫描失败时仍可作为兜底。
+- 主模块发布包不内置 Hook APK；Hook 安装和更新只能选择本地 ZIP，或从阿里云 / GitHub 下载 ZIP，安装前会校验包签名。
+- 修复 Hook 状态脚本读取失败，导致界面显示“当前版本读取失败 / LSPosed 检测中”的问题。
+
+#### X、Telegram 等应用
+
+X、Telegram 这类应用会把字体打包在应用内部，并走比普通 `Typeface.create` 更隐蔽的加载路径。以前常规字体模块很难直接替换它们的应用内字体，本版新增 `ResourcesCompat`、`CustomFallbackBuilder` 和 `FontFamily` 路径后，这类应用可以正常扫描并尝试接管。
+
+这类覆盖在通用字体模块里并不常见，可以说是本次更新里比较有代表性的一项改进；但是否属于“第一个做到”难以用公开资料严格证明，所以这里只说明实际能力和适用范围。
+
+### FontBridge Native / Zygisk
+
+#### 它是什么
+
+FontBridge Native 是一个通过 Zygisk 注入到 App 进程里的原生组件。它和 Hook 的分工不同：
+
+```text
+Hook：应用内 Java 字体替换
+Native：进程级系统字体文件重定向，以及 WebView / XWeb 调试支持
+```
+
+Hook 只能处理走 Java Typeface 的字体；有些 App 会直接读取系统字体文件，或者使用原生渲染流程，这时需要 Native 在进程里拦截文件打开操作，把系统字体文件重定向到用户选择的字体。两者同时安装时是增强模式，只安装 Hook 时是基础模式。
+
+#### 能做什么
+
+- 系统字体文件重定向：在目标 App 进程里接管字体文件读取，让直接读取系统字体文件的应用也使用用户字体。
+- 强制开启 WebView debugging，并尽力开启 XWeb debugging，为网页字体处理提供调试基础。
+- 不处理 Flutter 专用字体、Skyline 字体测量或旧版 wxalite 文件替换，这些适配线已经移除，Native 保持精简。
+
+#### 为什么需要 Zygisk
+
+Native 是 Zygisk 模块，必须由 Zygisk 注入：
+
+- Magisk：可以开启 Magisk 内置的 Zygisk；也可以使用 Zygisk Next / ReZygisk。
+- KernelSU / APatch：没有内置 Zygisk，需要另外安装 Zygisk Next 或 ReZygisk 之类的 Zygisk 提供者。
+- 只装主模块、没有启用的 Zygisk 提供者时，Native 不会注入，但 Hook 仍可独立工作。
+
+主模块发布包不内置 `zygisk/`、Native 运行文件和安装包；只有用户在界面里选择本地 ZIP 或在线下载 ZIP 安装 Native 后，才会把 Native 写入模块。安装 Native 后，如果 Magisk 的 Zygisk 未开启，Magisk 会提示“此模块暂停加载”；只想要 Hook 时不安装 Native 即可，也可以之后在界面里执行“卸载 Native”，重启后会移除 `zygisk/` 和 Native 文件。
+
+#### 本次更新
+
+- Native 精简为系统字体文件重定向和 WebView / XWeb debugging。
+- WebView debugging 通过 Native + JNI 尽早强制开启。
+- 移除 AAssetManager、Skyline / TxtMeasure、Flutter / wxalite、FreeType、libmmskia、inline Hook 等旧适配线。
+- 移除 Hook 独立 Native 的加载方式，统一由 Zygisk 组件管理。
+- 主模块发布包不内置 `zygisk/` 和 Native 运行文件；Native 只能通过本地 ZIP 或线上 ZIP 安装，安装前校验包签名。
+- Native 在线更新检测和更新日志接入阿里云；下载支持阿里云 OSS 和 GitHub，主模块进入时自动检测一次最新版本。
+- Native 安装 / 更新按钮在当前版本不低于线上版本时，直接打开本地 ZIP 选择器，不再弹出阿里云 / GitHub / 本地的三选一弹窗。
+- 修复进入界面自动检测 Native 最新版本后，被后续状态刷新覆盖成“未检查”的问题；检测逻辑与 Hook 一样保留线上最新版本。
+- 修复更新主模块时误清理已安装 Native、导致“当前版本”变成“未安装”的问题；更新会保留已安装的 Native。若之前已经通过去内置版本升级过一次并丢失了 Native，需要从界面重新安装一次。
+- 修复 Native 卸载失败：Native 正常内嵌在主模块内（`custom_font_switcher/zygisk/`），卸载不再错误执行 `ksud module uninstall fontbridge_native`；现在写入主模块移除标记，重启后清理，同时兼容旧的独立 `fontbridge_native` 模块。
+- Native v1.0（线上重发包，版本号不变）修复开启全局 WebUI 替换后 `webview_zygote` 被误注入并崩溃，导致浏览器和 KSU WebUI 白屏、打不开的问题；不再在 child zygote / webview_zygote 中启动 Hook 线程。
+- 主界面恢复原来的单文件加载；说明书新增 Hook / Native（Zygisk）详细说明，Native 更新区提示改为与 Hook 一致的更新说明，WebUI 官方替换列表按钮改为「建议」。
+- 主界面入口改为先弹出面板、再异步加载内容，避免点击入口后等待状态读取才显示界面。
+- Google 应用兼容作用域规则调整：Play 商店和 Play 服务都勾选可直接开启；只勾选 Play 服务不允许开启；只勾选 Play 商店时提示兼容可能不完整并提供取消 / 强开；两者都不勾选不允许开启。
+- Hook 社区适配列表和 WebUI 替换列表支持管理端给应用设置提示文案；用户同步后，有标记的应用卡片内会显示该提示（例如 QQ 风控提醒）。
+- WebUI 替换列表的官方 / 社区 / 本地 / 默认不替换分组增加展开收起按钮；分组小字提示随列表一起收起，加粗分组标题保持显示。
+- 界面增加 Zygisk / Zygisk Next 状态检测。
+- 卸载 Native 后会写入清理标记，重启时移除 `zygisk/` 和相关文件。
+
+### 完整报告
+
+#### 新增内容
+
+完整报告新增第 24 节“开机救援 / 启动时间线”，并补充以下排查信息：
+
+- `.booting`、`rescued`、`rescue_count`、`rescue_stopped`
+- `disable`、`remove`、`update` 状态
+- `active_font`、`pending_font`
+- `last_selection`、`last_good`
+- 救援备份目录、`rescue/info`、备份文件数量和文件清单
+- `boot_events.log` 中与 `finish`、`timeout`、`rescue` 有关的关键行
+- `mount.log`、`ttc.log`、`cdp.log` 和 logs 分类日志
+- Hook 状态文件、Native 状态文件、Native 环境文件、Native 配置
+- `FontBridgeNative`、`WebView / XWeb`、`LSPosed`、`Zygisk` 相关 logcat 摘要
+
+#### 改变了什么
+
+- 以前只看到“无字体”时，报告不一定能还原是哪次启动触发了救援；现在能直接看到上一个 boot_id、是否写入了 finish、是否超时、有没有救援备份。
+- 插件相关日志统一集中到插件/日志区域，CDP 日志和 logs 分类日志也会带上路径或大小说明。
+- 日志太大时会显示最后若干行并标注截断，不会把整份报告拖到无法生成。
+- 报告构建标记更新为 `2026-12-27.1`，方便确认用户拿到的是新版报告。
+
+### 开机保护 / 救援
+
+这次救援机制做了完整改造，仍然保持“一次开机未完成就触发救援”的安全策略：
+
+- 以前发现上次没有完成开机，会直接删除字体文件；现在改为移动到隔离备份目录：
+  - `/data/adb/custom_font_lib/state/rescue/`
+  - 包含 `files/`、`manager/`、`payload/`、`slots.applied`、`slots.map`、`slots.boot.map`、`payload.mode` 和 `info`。
+- 救援后会清空当前槽位计划，`pending_font=none`、`active_font=none`，下一次开机不会加载坏字体。
+- 备份不会自动恢复，也不会在下次开机自动加载；恢复必须由用户明确操作，避免同一个坏字体再次造成卡开机。
+- 修复连续失败计数过早清零：只有 `boot_completed=1` 且 `active_font` 不是 `none` 时才清 `rescue_count`。
+- 修复 600 秒等待超时的 fail-open：只有在 `boot_completed=1` 时才写 `finish`，超时改为写 `timeout boot_completed=0`。
+- `post-fs-data` 判断上次开机成功时，现在要求匹配 `finish boot_completed=1`。
+- `live.sh status` 增加救援提示和备份位置。
+
+感谢 **Menghua-ovo** 在问题反馈中提出并整理的开机救援分析，包括用移动备份替代硬删除、连续失败计数清零时机以及 600 秒超时判断三个方向。本次修复在这些建议的基础上完成，并补上了主模块的对应实现。
+
+### KernelSU 默认卸载模块提示
+
+这一项单独说明，因为它不是字体替换失败，而是 KernelSU 的一个设置会让普通 App 看不到模块挂载：
+
+- KernelSU 开启“默认卸载模块”（`kernel_umount`）后，模块挂载可能只对 root 应用可见，普通 App 仍然看到系统字体。
+- 常见表现是：桌面、设置里的字体已经变了，但普通 App 还是系统字体；只有在 KernelSU 管理器或已授权 root 的 App 里能看到模块。
+- 本版在主界面检测到这个状态时会弹窗提示，并说明原因和影响。
+- 可以直接点“关闭并重启”，模块会通过 KernelSU 的模块配置接口关闭该选项。
+- 也可以先点“稍后”；勾选“不再提示”后，本机不会再重复弹出。
+- 完整报告中也会记录 `kernel_umount` 状态，方便判断用户反馈的“桌面正常、App 不生效”是否由这个设置导致。
+
+### 界面
+
+- “界面自定义”从高级设置中移出，放到主界面“高级设置”和“关于与更多”之间。
+- 高级设置不再包含“界面自定义”，入口描述同步去掉该词。
+- Hook 拆分为入口区和更新区，可分别隐藏，并连带隐藏对应分割线。
+- FontBridge Native 拆分为入口区和更新区，可分别隐藏，并连带隐藏对应分割线。
+- 字体工具箱拆分为入口区和更新区，可分别隐藏，并连带隐藏对应分割线。
+- 卸载入口归入口区：隐藏入口时卸载一起隐藏，更新区继续显示。
+- 字体工具箱的卸载按钮从更新区移到入口区，保证入口隐藏时卸载隐藏、更新区仍在。
+- 原有“隐藏模块更新”“隐藏 Google 兼容”“隐藏应用字体适配”等界面开关继续保留，设置可随界面配置一起导出和导入。
+- 更新时清理开发测试留下的已知图片文件，以及超过 60 分钟的 porsche 临时包；只按明确名单和模式清理，不广删 `/data/local/tmp` 里的用户文件。
+
 ## v1.6.5
 
 ### 适配荣耀 MagicOS
