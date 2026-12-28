@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "versionCode": 10000,
-  "size": 448028,
-  "sha256": "30dc15cb372f492b60bd165ad0133c9c411e58b266b54b6cc1490c8cd4414da8",
+  "size": 419428,
+  "sha256": "a283ad1993f76a5137dd8c84260b36190add0eafaad4e0815e4a56355edacb71",
   "githubUrl": "https://github.com/ayss2188/custom-font-switcher/releases/download/native-v1.0/fontbridge-native-v1.0.zip",
   "aliyunUrl": "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/native/fontbridge-native-v1.0.zip",
   "metaUrl": "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/native/native.json",
