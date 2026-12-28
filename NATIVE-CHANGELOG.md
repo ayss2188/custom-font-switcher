@@ -1,5 +1,12 @@
 # FontBridge Native v1.0
 
+## 2026-12-28 线上修复重发（版本号仍为 v1.0）
+
+- 修复开启全局 WebUI 替换后，`webview_zygote` 被 Native 误注入并崩溃，导致 KSU WebUI 白屏、浏览器和 WebView 应用打不开的问题。
+- 不再在 child zygote、`webview_zygote`、`app_zygote` 等预 fork 进程中启用字体 Hook 或启动刷新线程。
+- WebView / XWeb 调试仍只在目标应用进程中启用，系统字体重定向和 CDP 接管保持不变。
+- 安装或更新后需要重启手机。
+
 ## 它是什么
 
 FontBridge Native 是一个通过 Zygisk 注入到 App 进程里的原生组件，是 FontBridge 的可选搭配组件。
