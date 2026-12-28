@@ -75,6 +75,7 @@ Native 是 Zygisk 模块，必须由 Zygisk 注入：
 - 修复进入界面自动检测 Native 最新版本后，被后续状态刷新覆盖成“未检查”的问题；检测逻辑与 Hook 一样保留线上最新版本。
 - 修复更新主模块时误清理已安装 Native、导致“当前版本”变成“未安装”的问题；更新会保留已安装的 Native。若之前已经通过去内置版本升级过一次并丢失了 Native，需要从界面重新安装一次。
 - 修复 Native 卸载失败：Native 正常内嵌在主模块内（`custom_font_switcher/zygisk/`），卸载不再错误执行 `ksud module uninstall fontbridge_native`；现在写入主模块移除标记，重启后清理，同时兼容旧的独立 `fontbridge_native` 模块。
+- 修复 Telegram 等应用扫描结果被误判为“没有可用的 Java 字体入口”：扫描日志已识别 `Typeface.Builder(AssetManager, "fonts/xxx.ttf")` 和 `Typeface.createFromAsset` 的 APK 内字体路径，之前客户端只解析 `File:` 路径和字体 family，导致扫描到了却无法保存本地适配。
 - Native v1.0（线上重发包，版本号不变）修复开启全局 WebUI 替换后 `webview_zygote` 被误注入并崩溃，导致浏览器和 KSU WebUI 白屏、打不开的问题；不再在 child zygote / webview_zygote 中启动 Hook 线程。
 - 主界面恢复原来的单文件加载；说明书新增 Hook / Native（Zygisk）详细说明，Native 更新区提示改为与 Hook 一致的更新说明，WebUI 官方替换列表按钮改为「建议」。
 - 主界面入口改为先弹出面板、再异步加载内容，避免点击入口后等待状态读取才显示界面。
