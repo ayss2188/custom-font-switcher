@@ -1,3 +1,12 @@
+# FontBridge Native v1.1
+
+## 2026-12-31 修复
+
+- 字体重定向不再对所有应用生效：开机时按适配页已开启适配的应用（`fontbridge_allow` 且无 `fontbridge_off`）生成 Native 名单，配置固定为 `all=0`，未勾选的应用不注入。
+- 没有勾选应用或当前没有活动字体时，不启用 Native 字体 Hook。
+- 在适配页勾选或取消勾选应用后，需要重启手机，重启后按新名单注入。
+- 包含 v1.0 的 `webview_zygote` 修复、WebView / XWeb 调试和 CDP 接管逻辑。
+
 # FontBridge Native v1.0
 
 ## 2026-12-28 线上修复重发（版本号仍为 v1.0）
