@@ -1,3 +1,11 @@
+# FontBridge Native v1.1.1
+
+## 2026-12-31（versionCode 10003）
+
+- 新增 Firefox / Fenix 等 Gecko 浏览器的 Native 字体重定向支持：当 WebView 接管已开启，且 Firefox 系应用位于 `webview_packages` 名单中时，启用字体文件 Hook；不再依赖字体 Hook 应用名单或 LSPosed Java Hook。
+- 完善 Native 卸载清理：移除 Firefox `user.js` 中的 FBN 配置块，以及运行状态、临时文件和 Native 暂存文件。
+- 包含 v1.1 / 10002 的 WebView / XWeb 接管修复；安装或更新后需要重启手机。
+
 # FontBridge Native v1.1
 
 ## 2026-12-31 线上修复重发（版本号仍为 v1.1，versionCode 10002）
