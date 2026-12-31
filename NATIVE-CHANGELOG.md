@@ -1,5 +1,12 @@
 # FontBridge Native v1.1
 
+## 2026-12-31 线上修复重发（版本号仍为 v1.1，versionCode 10002）
+
+- 修复开启 WebView / XWeb 接管后，界面显示已开启但实际不生效的问题。
+- Native 的 WebView / XWeb 注入不再依赖 Native 字体 Hook 的应用名单；即使字体 Hook 关闭、字体名单为空，仍按 `webview_packages` / `xweb_packages` 正常接管。
+- 修复 CDP 守护进程忽略 `webview_packages`、错误使用字体 Hook 名单过滤 WebView 目标的问题。
+- 已安装旧 v1.1 的用户更新后需要重启一次，重启后生效。
+
 ## 2026-12-31 修复
 
 - 字体重定向不再对所有应用生效：开机时按适配页已开启适配的应用（`fontbridge_allow` 且无 `fontbridge_off`）生成 Native 名单，配置固定为 `all=0`，未勾选的应用不注入。
