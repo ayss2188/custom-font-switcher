@@ -1,3 +1,12 @@
+# FontBridge Native v1.2
+
+## 2027-01-02 更新（versionCode 10005）
+
+- 修复 CDP 守护进程在 WebView target 关闭 / 重建后不再接管新 target，导致测试软件切换主题、重新创建 WebView 后显示“未检测到 CDP 注入”的问题。
+- 修复 CDP 本地代理半关闭死锁：WebView 进程退出或 target 断开时现在会关闭双向连接并释放 socket，守护进程可以重新扫描并接入新 target。
+- 修复注入脚本在 `<head>` 尚未创建时把样式挂到 Document 根、以及重复写入字体样式的问题；收到 `Inspector.detached` / `target_closed` 时会主动结束旧连接。
+- 需配合字体测试 v1.0（versionCode 2）使用；安装 Native 后需要重启手机生效。
+
 # FontBridge Native v1.1
 
 ## 2026-12-31 更新（versionCode 10003）
