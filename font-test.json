@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "versionCode": 1,
+  "versionCode": 2,
   "package": "com.fontswitcher.webviewtest",
-  "size": 21129,
-  "sha256": "953a10fe9226280373d89ad9d458d2f5cb5780df6f544a4012e3729735fc21ca",
-  "apkSize": 25127,
-  "apkSha256": "cbd960758ed131d3d3635396bbeb6e729f0f7eaf4ed7ff9242ef34372a111a16",
-  "githubUrl": "https://github.com/ayss2188/custom-font-switcher/releases/download/testapp-v1.0/font-test-v1.0.zip",
-  "aliyunUrl": "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/testapp/font-test-v1.0.zip",
+  "size": 25099,
+  "sha256": "590d4d8e7a32080e37fde9a94bed2ba633ccee22167cdcb72af2e9d67034573f",
+  "apkSize": 29452,
+  "apkSha256": "51dba96a74149a504d51df42ee285ae8fde2b062164ad91414234c37a98f8784",
+  "githubUrl": "https://github.com/ayss2188/custom-font-switcher/releases/download/font-test/font-test.zip",
+  "aliyunUrl": "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/testapp/font-test.zip",
   "metaUrl": "https://fontadapt-prod.oss-cn-hangzhou.aliyuncs.com/fontadapt/testapp/font-test.json",
   "metaUrlGithub": "https://raw.githubusercontent.com/ayss2188/custom-font-switcher/main/font-test.json"
 }
